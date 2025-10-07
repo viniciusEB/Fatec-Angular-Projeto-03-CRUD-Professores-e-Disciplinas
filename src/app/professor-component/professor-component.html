@@ -1,0 +1,74 @@
+<div class="container my-4">
+
+  <h2 class="text-center mb-4">Cadastro de Professores</h2>
+
+  <div class="card shadow-sm p-4 mb-5">
+    
+    <form [formGroup]="formGroupProfessor">
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <label for="inputNome" class="form-label fw-bold">Nome</label>
+          <input formControlName="nome" type="text" class="form-control" id="inputNome" placeholder="Digite o nome">
+        </div>
+
+        <div class="col-md-6">
+          <label for="inputIdade" class="form-label fw-bold">Idade</label>
+          <input formControlName="idade" type="number" class="form-control" id="inputIdade" placeholder="Ex: 40">
+        </div>
+
+        <div class="col-md-12">
+          <label class="form-label fw-bold">Sexo</label>
+          <div class="d-flex gap-4">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" id="sexoMasculino" name="sexo" formControlName="sexo"
+                value="Masculino" />
+              <label class="form-check-label" for="sexoMasculino">Masculino</label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" id="sexoFeminino" name="sexo" formControlName="sexo"
+                value="Feminino" />
+              <label class="form-check-label" for="sexoFeminino">Feminino</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <label for="inputDisciplinas" class="form-label fw-bold">Disciplinas</label>
+          <input formControlName="disciplinas" type="text" class="form-control" id="inputDisciplinas"
+            placeholder="Digite as disciplinas">
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button *ngIf="!isEditing" type="submit" class="btn btn-success px-4" (click)="save()">Salvar</button>
+        <button *ngIf="isEditing" class="btn btn-warning px-4" (click)="update()">Atualizar</button>
+      </div>
+    </form>
+  </div>
+
+  <h3 class="text-center mb-4">Professores Cadastrados</h3>
+  <p class="text-muted text-center">Total: {{professors.length}}</p>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let p of professors">
+      <div class="card h-100 shadow-sm">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="card-img-top p-3" alt="Professor"
+          style="max-height: 150px; object-fit: contain;">
+        <div class="card-body">
+          <h5 class="card-title">{{p.nome}}</h5>
+          <p class="card-text">
+            <strong>Idade:</strong> {{p.idade}} <br>
+            <strong>Sexo:</strong> {{p.sexo}} <br>
+            <strong>Disciplinas:</strong> {{p.disciplinas}}
+          </p>
+        </div>
+        <div class="card-footer text-center">
+          <button class="btn btn-sm btn-warning me-2" (click)="onClickUpdate(p)">Alterar</button>
+          <button class="btn btn-sm btn-danger" (click)="onClickDelete(p)">Remover</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

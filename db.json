@@ -1,0 +1,33 @@
+{
+  "professors": [
+    {
+      "id": 1,
+      "nome": "calberto",
+      "idade": 23,
+      "sexo": "Masculino",
+      "disciplinas": "matematica"
+    }
+  ],
+  "disciplinas": [
+    {
+      "id": 1,
+      "nome": "Matemática",
+      "descricao": "Cálculo básico",
+      "cargaHoraria": 60,
+      "semestre": [
+        "1º",
+        "2º"
+      ]
+    },
+    {
+      "id": 2,
+      "nome": "quimicas",
+      "descricao": "e ",
+      "cargaHoraria": 2,
+      "semestre": [
+        "1º",
+        "2º"
+      ]
+    }
+  ]
+}
